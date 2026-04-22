@@ -1,0 +1,13 @@
+<!--
+Ewsa Spare parts management system designed by Alphonse
+-->
+
+1.create table spares_type(st_id int(5)not null primary key auto_increment,st_name varchar(15)not null);
+2.create table spares(s_id int(5)not null primary key auto_increment,s_name varchar(20)not null,st_id int(5)not null);3.create table available_spares(as_id int(5)not null primary key auto_increment,as_quantity int(10)not null,s_id int(5)not null,FOREIGN KEY(s_id)REFERENCES spares(s_id));
+3.create table spares_main_stock(ss_id int(5)not null primary key auto_increment,ss_Quantity int(10)not null,ss_Date date not null,s_id int(5)not null,FOREIGN KEY(s_id)REFERENCES spares(s_id),supp_id int(5)not null,FOREIGN KEY(supp_id)REFERENCES supplier_records(supp_id))
+
+4.create table supplier(supp_id int(5)not null primary key auto_increment,supp_fname varchar(20)not null,supp_lname varchar(20)not null,supp_phone bigint(12)not null,supp_email varchar(13)not null,supp_gender varchar(6)not null,supp_regdate date not null);
+5.create table available_spares(as_id int(5)not null primary key auto_increment,as_Quantity int(10)not null,as_Date date not null,s_id int(5)not null,FOREIGN KEY(s_id)REFERENCES spares(s_id))
+6.create table employees_records(emp_id int(5)not null primary key  auto_increment,emp_fname varchar(20)not null,emp_lname varchar(20)not null,emp_phone varchar(12)not null,emp_email varchar(15)not null,emp_gender varchar(6)not null,emp_dob date not null,emp_regdate date not null,emp_status varchar(8)not null,emp_photo varchar(12)not null);
+7.create table users_records(u_id int(5)not null primary key auto_increment,username varchar(20)not null,password varchar(20)not null,function varchar(14)not null,emp_id int(5)not null,FOREIGN KEY(emp_id)REFERENCES employees_records(emp_id));
+8.create table out_spares(outs_id int(5)not null primary key auto_increment,outs_Quantity int(10)not null,outs_Date date not null,s_id int(5)not null,FOREIGN KEY(s_id)REFERENCES spares(s_id),emp_id int(5)not null,FOREIGN KEY(emp_id)REFERENCES employees_records(emp_id))

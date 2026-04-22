@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "start": "\"C:\\xampp\\php\\php.exe\" -S localhost:8000 -t ."
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  }
+}
